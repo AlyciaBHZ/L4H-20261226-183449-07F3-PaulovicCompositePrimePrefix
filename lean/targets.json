@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "written-result",
-      "state": "preparing",
-      "target_digest": "b12839caf40304ed7cb6c64e03da80190169122ee959666518978ebfecb834e0",
-      "source": {
-        "revision": "bd3a1c612f9f69ad63f9f1ba17118b1ba4d8cfdd",
-        "path": "README.md",
-        "sha256": "0401840224dd2aea1f13f9e00dd1ad89bb4d1a780f2bcb28f40fe354b45e6ae2",
-        "authors": [
-          "Michal Paulovic"
-        ],
-        "locator": "Michal Paulovic, OEIS A398436, revision sixty, lines two to six, the printed inputs with the minimum rule and empty product.",
-        "prior_credit": "Michal Paulovic introduced this rule and printed the first forty terms in OEIS A398436 on September 5, 2026. Chai Wah Wu later supplied a program and the first 335 rows of the extended table."
-      },
       "reading": {
         "en": {
           "statement": "Paulovic’s rule selects the following forty integers in order at steps $1$ through $40$.\n\n$4, 9, 25, 77, 323$  \n$713, 871, 2021, 2291, 3127$  \n$3977, 4331, 4699, 5329, 6889$  \n$11639, 14933, 15251, 16999, 19321$  \n$19519, 21079, 26219, 29929, 34547$  \n$45173, 58447, 63169, 68021, 69133$  \n$72463, 80543, 83371, 86519, 92747$  \n$102821, 104813, 106529, 130901, 140141$",
@@ -35,7 +23,43 @@
           "title": "保洛维奇素数和数列的前四十个合数",
           "value": "逐项检查印出的数表，包括相邻两项之间的所有合数。这样可以在有限范围内检验罗通多问题中的最小值条件。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "The first product is empty. The last choice checked has index thirty-nine in the declaration. No value beyond the forty listed entries is used.",
+        "correspondence": {
+          "conclusion": "The list has forty entries and follows the least composite rule at all forty steps.",
+          "correspondence": "Concatenating the three printed data lines gives the exact list. Its length and the prefix bound keep the default value of the lookup out of every candidate and every product.",
+          "definitions": "The entries and indices are natural numbers. Index i in the declaration stands for position i plus one in the source. List.range i lists exactly the earlier indices. The product of no entries is one. Eligibility requires a composite greater than one, a strict increase over every previous term and a prime sum. The prefix condition requires eligibility and minimality at each step before its length.",
+          "hypotheses": "At step $n\\ge1$, write $P=\\prod_{1\\le j<n}a(j)$ with empty product $1$. Among composite integers $c>1$ that exceed every earlier term and make $P+c$ prime, choose the least as $a(n)$. Stop if no choice exists. A semiprime is a product of two primes, which may be equal.",
+          "reviewer": "site-review-JTQSZWd_jt-WkydjAguf6sIaXg0VjywpVVJYhaeN7QE",
+          "scope": "The first product is empty. The last choice checked has index thirty-nine in the declaration. No value beyond the forty listed entries is used.",
+          "source_statement": "Paulovic’s rule selects the following forty integers in order at steps $1$ through $40$.\n\n$4, 9, 25, 77, 323$  \n$713, 871, 2021, 2291, 3127$  \n$3977, 4331, 4699, 5329, 6889$  \n$11639, 14933, 15251, 16999, 19321$  \n$19519, 21079, 26219, 29929, 34547$  \n$45173, 58447, 63169, 68021, 69133$  \n$72463, 80543, 83371, 86519, 92747$  \n$102821, 104813, 106529, 130901, 140141$"
+        },
+        "dependencies": "Natural numbers, order, finite lists, products, divisibility, addition and primality.",
+        "domains": "The entries and indices are natural numbers. Index i in the declaration stands for position i plus one in the source. List.range i lists exactly the earlier indices. The product of no entries is one. Eligibility requires a composite greater than one, a strict increase over every previous term and a prime sum. The prefix condition requires eligibility and minimality at each step before its length.",
+        "evidence": {
+          "audit_sha256": "4c74beb87d74f0c92d1e878588b7b34ba070b75f380066869410cefea782ae84",
+          "owner_pull_request": 1,
+          "proposal_sha256": "b4110e7a6eff9bf0de01d18661d2849e15c106b8df0a04eb93b71a172d71dcbe"
+        },
+        "nonvacuity": "All forty data points are supplied. The first entry is four, and its prime sum is five. Both successful and rejected candidates matter for the minimum.",
+        "preparer": "site-publication-bd3a1c612f9f69ad63f9f1ba17118b1ba4d8cfdd",
+        "reviewer": "site-review-JTQSZWd_jt-WkydjAguf6sIaXg0VjywpVVJYhaeN7QE",
+        "source_sha256": "0401840224dd2aea1f13f9e00dd1ad89bb4d1a780f2bcb28f40fe354b45e6ae2",
+        "target_digest": "b12839caf40304ed7cb6c64e03da80190169122ee959666518978ebfecb834e0"
+      },
+      "source": {
+        "authors": [
+          "Michal Paulovic"
+        ],
+        "locator": "Michal Paulovic, OEIS A398436, revision sixty, lines two to six, the printed inputs with the minimum rule and empty product.",
+        "path": "README.md",
+        "prior_credit": "Michal Paulovic introduced this rule and printed the first forty terms in OEIS A398436 on September 5, 2026. Chai Wah Wu later supplied a program and the first 335 rows of the extended table.",
+        "revision": "bd3a1c612f9f69ad63f9f1ba17118b1ba4d8cfdd",
+        "sha256": "0401840224dd2aea1f13f9e00dd1ad89bb4d1a780f2bcb28f40fe354b45e6ae2"
+      },
+      "state": "ready",
+      "target_digest": "b12839caf40304ed7cb6c64e03da80190169122ee959666518978ebfecb834e0"
     }
   }
 }
