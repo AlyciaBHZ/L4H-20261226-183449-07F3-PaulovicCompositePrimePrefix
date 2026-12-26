@@ -9,5 +9,33 @@
   "harness_revision": "2013bfc6f06d0a547d796402183209880f496026",
   "repository": "lean4human/L4H-20261226-183449-07F3-PaulovicCompositePrimePrefix",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "state": "preparing",
+      "target_digest": "b12839caf40304ed7cb6c64e03da80190169122ee959666518978ebfecb834e0",
+      "source": {
+        "revision": "bd3a1c612f9f69ad63f9f1ba17118b1ba4d8cfdd",
+        "path": "README.md",
+        "sha256": "0401840224dd2aea1f13f9e00dd1ad89bb4d1a780f2bcb28f40fe354b45e6ae2",
+        "authors": [
+          "Michal Paulovic"
+        ],
+        "locator": "Michal Paulovic, OEIS A398436, revision sixty, lines two to six, the printed inputs with the minimum rule and empty product.",
+        "prior_credit": "Michal Paulovic introduced this rule and printed the first forty terms in OEIS A398436 on September 5, 2026. Chai Wah Wu later supplied a program and the first 335 rows of the extended table."
+      },
+      "reading": {
+        "en": {
+          "statement": "Paulovic’s rule selects the following forty integers in order at steps $1$ through $40$.\n\n$4, 9, 25, 77, 323$  \n$713, 871, 2021, 2291, 3127$  \n$3977, 4331, 4699, 5329, 6889$  \n$11639, 14933, 15251, 16999, 19321$  \n$19519, 21079, 26219, 29929, 34547$  \n$45173, 58447, 63169, 68021, 69133$  \n$72463, 80543, 83371, 86519, 92747$  \n$102821, 104813, 106529, 130901, 140141$",
+          "title": "First forty composites in Paulovic’s prime sum sequence",
+          "value": "Check every choice in the printed list, including the exclusions between successive terms. This gives a finite test of the minimum rule underlying Rotondo’s question."
+        },
+        "zh": {
+          "statement": "按保洛维奇的规则选取递增合数，使每个合数与此前各项之积的和为素数。前四十项依次为\n\n$4, 9, 25, 77, 323$  \n$713, 871, 2021, 2291, 3127$  \n$3977, 4331, 4699, 5329, 6889$  \n$11639, 14933, 15251, 16999, 19321$  \n$19519, 21079, 26219, 29929, 34547$  \n$45173, 58447, 63169, 68021, 69133$  \n$72463, 80543, 83371, 86519, 92747$  \n$102821, 104813, 106529, 130901, 140141$",
+          "title": "保洛维奇素数和数列的前四十个合数",
+          "value": "逐项检查印出的数表，包括相邻两项之间的所有合数。这样可以在有限范围内检验罗通多问题中的最小值条件。"
+        }
+      }
+    }
+  }
 }
