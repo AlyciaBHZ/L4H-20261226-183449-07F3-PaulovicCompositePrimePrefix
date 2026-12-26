@@ -1,0 +1,117 @@
+{
+  "clauses": [
+    {
+      "excerpt": "composite number",
+      "id": "composite",
+      "lean_fragment": "1 < c ∧ ¬ c.Prime",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "greater than all previous terms",
+      "id": "greater",
+      "lean_fragment": "∀ j : ℕ, j < i → a j < c",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "product of the previous terms plus c is prime",
+      "id": "sum",
+      "lean_fragment": "(((List.range i).map a).prod + c).Prime",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "smallest",
+      "id": "least",
+      "lean_fragment": "∀ c : ℕ, paulovicEligible a i c → a i ≤ c",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "4,9,25,77,323,713,871,2021,2291,3127,3977,4331,4699,5329,6889,11639,",
+      "id": "first",
+      "lean_fragment": "4,9,25,77,323,713,871,2021,2291,3127,3977,4331,4699,5329,6889,11639,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "14933,15251,16999,19321,19519,21079,26219,29929,34547,45173,58447,",
+      "id": "middle",
+      "lean_fragment": "14933,15251,16999,19321,19519,21079,26219,29929,34547,45173,58447,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "63169,68021,69133,72463,80543,83371,86519,92747,102821,104813,106529,130901,140141",
+      "id": "last",
+      "lean_fragment": "63169,68021,69133,72463,80543,83371,86519,92747,102821,104813,106529,130901,140141",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "empty product",
+      "id": "empty",
+      "lean_fragment": "((List.range i).map a).prod",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-bd3a1c612f9f69ad63f9f1ba17118b1ba4d8cfdd",
+  "reading": {
+    "en": {
+      "contribution": "Check every choice in the printed list, including the exclusions between successive terms. This gives a finite test of the minimum rule underlying Rotondo’s question.",
+      "credit": "Michal Paulovic introduced this rule and printed the first forty terms in OEIS A398436 on September 5, 2026. Chai Wah Wu later supplied a program and the first 335 rows of the extended table.",
+      "motivation": "Adding either 169 or 871 to the product of the first six terms gives a prime. Only 871 is larger than every earlier choice. Could a smaller eligible composite intervene?",
+      "statement": "Paulovic’s rule selects the following forty integers in order at steps $1$ through $40$.\n\n$4, 9, 25, 77, 323$  \n$713, 871, 2021, 2291, 3127$  \n$3977, 4331, 4699, 5329, 6889$  \n$11639, 14933, 15251, 16999, 19321$  \n$19519, 21079, 26219, 29929, 34547$  \n$45173, 58447, 63169, 68021, 69133$  \n$72463, 80543, 83371, 86519, 92747$  \n$102821, 104813, 106529, 130901, 140141$",
+      "title": "First forty composites in Paulovic’s prime sum sequence"
+    },
+    "zh": {
+      "contribution": "逐项检查印出的数表，包括相邻两项之间的所有合数。这样可以在有限范围内检验罗通多问题中的最小值条件。",
+      "credit": "Michal Paulovic 于 2026 年 9 月 5 日在 OEIS A398436 中给出此规则和前四十项。Chai Wah Wu 后来提供了程序和扩展表的前 335 项。",
+      "motivation": "前六项的乘积加 169 或 871 都是素数。两者中只有 871 大于此前每一项。是否还存在更小的合格合数？",
+      "statement": "按保洛维奇的规则选取递增合数，使每个合数与此前各项之积的和为素数。前四十项依次为\n\n$4, 9, 25, 77, 323$  \n$713, 871, 2021, 2291, 3127$  \n$3977, 4331, 4699, 5329, 6889$  \n$11639, 14933, 15251, 16999, 19321$  \n$19519, 21079, 26219, 29929, 34547$  \n$45173, 58447, 63169, 68021, 69133$  \n$72463, 80543, 83371, 86519, 92747$  \n$102821, 104813, 106529, 130901, 140141$",
+      "title": "保洛维奇素数和数列的前四十个合数"
+    }
+  },
+  "repository": "lean4human/L4H-20261226-183449-07F3-PaulovicCompositePrimePrefix",
+  "review_scope": {
+    "boundary_cases": "The first product is empty. The last choice checked has index thirty-nine in the declaration. No value beyond the forty listed entries is used.",
+    "correspondence": {
+      "conclusion": "The list has forty entries and follows the least composite rule at all forty steps.",
+      "correspondence": "Concatenating the three printed data lines gives the exact list. Its length and the prefix bound keep the default value of the lookup out of every candidate and every product.",
+      "definitions": "The entries and indices are natural numbers. Index i in the declaration stands for position i plus one in the source. List.range i lists exactly the earlier indices. The product of no entries is one. Eligibility requires a composite greater than one, a strict increase over every previous term and a prime sum. The prefix condition requires eligibility and minimality at each step before its length.",
+      "hypotheses": "At step $n\\ge1$, write $P=\\prod_{1\\le j<n}a(j)$ with empty product $1$. Among composite integers $c>1$ that exceed every earlier term and make $P+c$ prime, choose the least as $a(n)$. Stop if no choice exists. A semiprime is a product of two primes, which may be equal.",
+      "reviewer": "site-review-JTQSZWd_jt-WkydjAguf6sIaXg0VjywpVVJYhaeN7QE",
+      "scope": "The first product is empty. The last choice checked has index thirty-nine in the declaration. No value beyond the forty listed entries is used.",
+      "source_statement": "Paulovic’s rule selects the following forty integers in order at steps $1$ through $40$.\n\n$4, 9, 25, 77, 323$  \n$713, 871, 2021, 2291, 3127$  \n$3977, 4331, 4699, 5329, 6889$  \n$11639, 14933, 15251, 16999, 19321$  \n$19519, 21079, 26219, 29929, 34547$  \n$45173, 58447, 63169, 68021, 69133$  \n$72463, 80543, 83371, 86519, 92747$  \n$102821, 104813, 106529, 130901, 140141$"
+    },
+    "dependencies": "Natural numbers, order, finite lists, products, divisibility, addition and primality.",
+    "domains": "The entries and indices are natural numbers. Index i in the declaration stands for position i plus one in the source. List.range i lists exactly the earlier indices. The product of no entries is one. Eligibility requires a composite greater than one, a strict increase over every previous term and a prime sum. The prefix condition requires eligibility and minimality at each step before its length.",
+    "nonvacuity": "All forty data points are supplied. The first entry is four, and its prime sum is five. Both successful and rejected candidates matter for the minimum.",
+    "preparer": "site-publication-bd3a1c612f9f69ad63f9f1ba17118b1ba4d8cfdd",
+    "reviewer": "site-review-JTQSZWd_jt-WkydjAguf6sIaXg0VjywpVVJYhaeN7QE",
+    "source_sha256": "0401840224dd2aea1f13f9e00dd1ad89bb4d1a780f2bcb28f40fe354b45e6ae2",
+    "target_digest": "b12839caf40304ed7cb6c64e03da80190169122ee959666518978ebfecb834e0"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Michal Paulovic"
+    ],
+    "locator": "Michal Paulovic, OEIS A398436, revision sixty, lines two to six, the printed inputs with the minimum rule and empty product.",
+    "path": "README.md",
+    "prior_credit": "Michal Paulovic introduced this rule and printed the first forty terms in OEIS A398436 on September 5, 2026. Chai Wah Wu later supplied a program and the first 335 rows of the extended table.",
+    "revision": "bd3a1c612f9f69ad63f9f1ba17118b1ba4d8cfdd",
+    "sha256": "0401840224dd2aea1f13f9e00dd1ad89bb4d1a780f2bcb28f40fe354b45e6ae2"
+  },
+  "source_digest": "0401840224dd2aea1f13f9e00dd1ad89bb4d1a780f2bcb28f40fe354b45e6ae2",
+  "sources": {
+    "README.md": {
+      "sha256": "0401840224dd2aea1f13f9e00dd1ad89bb4d1a780f2bcb28f40fe354b45e6ae2"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Nat.Prime.Defs\n\ndef paulovicEligible (a : ℕ → ℕ) (i c : ℕ) : Prop :=\n  1 < c ∧ ¬ c.Prime ∧ (∀ j : ℕ, j < i → a j < c) ∧\n    (((List.range i).map a).prod + c).Prime\n\ndef paulovicPrefix (a : ℕ → ℕ) (length : ℕ) : Prop :=\n  ∀ i : ℕ, i < length →\n    paulovicEligible a i (a i) ∧\n    ∀ c : ℕ, paulovicEligible a i c → a i ≤ c\n\ndef paulovicData : List ℕ :=\n  [4,9,25,77,323,713,871,2021,2291,3127,3977,4331,4699,5329,6889,11639,14933,15251,16999,19321,19519,21079,26219,29929,34547,45173,58447,63169,68021,69133,72463,80543,83371,86519,92747,102821,104813,106529,130901,140141]\n\ndef wishpool_target_prop : Prop :=\n  paulovicData.length = 40 ∧ paulovicPrefix (fun i => paulovicData.getD i 0) 40\n",
+    "state": "preparing",
+    "target_digest": "b12839caf40304ed7cb6c64e03da80190169122ee959666518978ebfecb834e0"
+  },
+  "target_id": "proposition"
+}

@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "One is excluded even though one is nonprime.",
+      "clause": "composite",
+      "conclusion": "Both parts together exclude units, zero and primes.",
+      "definitions": "A composite is a natural above one which fails primality.",
+      "dependencies": "The natural prime definition uses irreducibility, equivalent here to primality.",
+      "hypotheses": "The lower bound is imposed even for an empty history.",
+      "nonvacuity": "Four passes the two tests and two fails the second.",
+      "quantifiers": "Each candidate is a natural number tested at a fixed index.",
+      "scope_and_credit": "Paulovic specifies a composite in line five for each step.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At index zero there are no comparisons. Equality fails later.",
+      "clause": "greater",
+      "conclusion": "The candidate exceeds each previous value strictly.",
+      "definitions": "The earlier values are obtained from the same sequence function.",
+      "dependencies": "The earlier entry at position six supplies the largest prior value by induction.",
+      "hypotheses": "The comparison applies to the candidate before testing the sum.",
+      "nonvacuity": "At position seven, 871 exceeds 713 while 169 does not.",
+      "quantifiers": "All natural indices strictly below the current index are compared.",
+      "scope_and_credit": "The strict increase in Paulovic’s rule separates it from the earlier puzzle.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The range of zero gives one as the multiplicative identity.",
+      "clause": "sum",
+      "conclusion": "Primality tests the resulting natural sum, including at the first choice.",
+      "definitions": "The product of the mapped initial range uses one copy of each previous entry.",
+      "dependencies": "The product follows the list of indices below the current one.",
+      "hypotheses": "The candidate is added after taking the entire product.",
+      "nonvacuity": "At the third position the product is 36 and the sum is 61.",
+      "quantifiers": "The sum condition applies to every candidate in the minimum test.",
+      "scope_and_credit": "The prime sum is Paulovic’s criterion on line five.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A tie can only be the same number. An empty set permits no step.",
+      "clause": "least",
+      "conclusion": "The chosen entry is a lower bound attained within the eligible set.",
+      "definitions": "Eligibility includes the composite, order and prime sum tests.",
+      "dependencies": "The premise uses the complete eligibility definition without a numerical cap.",
+      "hypotheses": "The chosen entry is itself eligible and every eligible alternative is compared.",
+      "nonvacuity": "The first minimum is four because smaller naturals fail compositeness.",
+      "quantifiers": "All natural candidates are considered at each index in the prefix.",
+      "scope_and_credit": "The word smallest in line five requires this comparison at every choice.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Four is the first element and the next data line begins with 14933.",
+      "clause": "first",
+      "conclusion": "The first sixteen listed values occur in the order given in line two.",
+      "definitions": "The opening line of data starts with four and ends with 11639.",
+      "dependencies": "The data list and the prefix test together fix the initial segment.",
+      "hypotheses": "All entries belong to the list tested against the same minimum rule.",
+      "nonvacuity": "I obtained 871 at the seventh step after screening smaller candidates.",
+      "quantifiers": "Sixteen consecutive entries occupy indices zero through fifteen.",
+      "scope_and_credit": "Paulovic’s first data line contains all sixteen values in both translations.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The last value in this block precedes 63169 in the next line.",
+      "clause": "middle",
+      "conclusion": "The ordered block begins with 14933 and ends with 58447.",
+      "definitions": "The second data line continues the first with no reset of the product.",
+      "dependencies": "The three data lines are joined before applying the prefix test.",
+      "hypotheses": "The first sixteen choices supply the input to the seventeenth.",
+      "nonvacuity": "The independently generated twentieth value is 19321.",
+      "quantifiers": "The next eleven values use indices sixteen through twenty-six.",
+      "scope_and_credit": "The entire second data line is Paulovic’s continuation on line three.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The default lookup at index forty cannot enter the checked prefix.",
+      "clause": "last",
+      "conclusion": "The entries from 63169 through 140141 match the final printed block.",
+      "definitions": "The last data line completes the forty element list used in the target.",
+      "dependencies": "The length equality and strict index bound restrict every lookup.",
+      "hypotheses": "The chosen candidates are checked after the first twenty-seven steps.",
+      "nonvacuity": "The final two successful candidates were 130901 and 140141.",
+      "quantifiers": "Thirteen final entries occupy indices twenty-seven through thirty-nine.",
+      "scope_and_credit": "The last thirteen values come from Paulovic’s line four.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first nonempty product at the next step equals four.",
+      "clause": "empty",
+      "conclusion": "The initial prime test is the sum of one and the candidate.",
+      "definitions": "A list product starts with the multiplicative unit one.",
+      "dependencies": "Mapping a function over an empty list leaves the list empty.",
+      "hypotheses": "At the first step no prior entry contributes a factor.",
+      "nonvacuity": "The initial test succeeds at four with prime sum five.",
+      "quantifiers": "Only the position corresponding to index zero uses an empty range.",
+      "scope_and_credit": "Paulovic explicitly states the empty product convention on line six.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "b4110e7a6eff9bf0de01d18661d2849e15c106b8df0a04eb93b71a172d71dcbe",
+  "repository": "lean4human/L4H-20261226-183449-07F3-PaulovicCompositePrimePrefix",
+  "reviewer_operation": "site-review-JTQSZWd_jt-WkydjAguf6sIaXg0VjywpVVJYhaeN7QE",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The three data blocks have sixteen, eleven and thirteen entries. The prefix formula checks exactly their ordered concatenation, including the empty product, eligibility and the exclusion of every smaller eligible number at each step.",
+  "source_digest": "0401840224dd2aea1f13f9e00dd1ad89bb4d1a780f2bcb28f40fe354b45e6ae2",
+  "target_id": "proposition"
+}
